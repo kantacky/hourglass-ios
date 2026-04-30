@@ -4,7 +4,7 @@ import Foundation
 
 @DependencyClient
 struct MotionClient: Sendable {
-    var gravityStream: @Sendable () -> AsyncStream<SIMD3<Float>> = { .finish }
+    var gravityStream: @Sendable () -> AsyncStream<SIMD3<Float>> = { AsyncStream { $0.finish() } }
 }
 
 extension MotionClient: DependencyKey {

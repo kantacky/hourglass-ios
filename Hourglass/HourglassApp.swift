@@ -1,17 +1,21 @@
-//
-//  HourglassApp.swift
-//  Hourglass
-//
-//  Created by Kanta Oikawa on 2026/04/30.
-//
-
+import ComposableArchitecture
 import SwiftUI
 
 @main
 struct HourglassApp: App {
+    static let store = Store(initialState: AppFeature.State()) {
+        AppFeature()
+    }
+
+    init() {
+        prepareDependencies {
+            try! $0.bootstrapDatabase()
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppView(store: Self.store)
         }
     }
 }

@@ -354,6 +354,8 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.25.0;
 			};
+			traits = (
+			);
 		};
 		F1AA00000000000000000A02 /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -362,6 +364,8 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.6.0;
 			};
+			traits = (
+			);
 		};
 /* End XCRemoteSwiftPackageReference section */
 
