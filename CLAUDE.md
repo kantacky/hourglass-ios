@@ -58,7 +58,8 @@ HourglassApp.init() ─┐
 - `liveValue` で `CMMotionManager.startDeviceMotionUpdates`、`continuation.onTermination` で `stopDeviceMotionUpdates`。
 - 詳細画面の Reducer (`HourglassDetailFeature`) が `for await g in motionClient.gravityStream() { send(.gravityChanged(g)) }` で購読し、State の `gravity: SIMD3<Float>` を更新。
 - `HourglassMetalView` (UIViewRepresentable) の `updateUIView` で `renderer.currentGravity` に転送。Renderer は compute kernel の Uniforms に書き込み、粒子の `velocity += gravity * dt` を毎フレーム適用する。
-- 端末座標 → 画面 NDC の変換: `metalGravity.y = -gravity.y`（CMDeviceMotion は下方向 -1、Metal NDC は上方向 +1）。
+- 端末座標 → 画面 NDC: **そのまま渡す**。`CMDeviceMotion.gravity` は端末上方向 +y の y-up 系で Metal NDC と一致するため、y 軸の反転は不要（直立時 `(0, -1, 0)` がそのまま「画面下方向」になる）。
+- シミュレータは `isDeviceMotionAvailable == false` のため、`MotionClient.liveValue` は fallback として `(0, -1, 0)` を 1 回 yield する。
 
 ### Metal レンダリング
 
