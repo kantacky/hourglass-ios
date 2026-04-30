@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F1AA00000000000000000C01 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = F1AA00000000000000000B01 /* ComposableArchitecture */; };
+		F1AA00000000000000000C02 /* SQLiteData in Frameworks */ = {isa = PBXBuildFile; productRef = F1AA00000000000000000B02 /* SQLiteData */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		F1BBA8C12FA32DE5002E2BA9 /* Hourglass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hourglass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1AA00000000000000000C01 /* ComposableArchitecture in Frameworks */,
+				F1AA00000000000000000C02 /* SQLiteData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = Hourglass;
 			packageProductDependencies = (
+				F1AA00000000000000000B01 /* ComposableArchitecture */,
+				F1AA00000000000000000B02 /* SQLiteData */,
 			);
 			productName = Hourglass;
 			productReference = F1BBA8C12FA32DE5002E2BA9 /* Hourglass.app */;
@@ -95,6 +104,10 @@
 			mainGroup = F1BBA8B82FA32DE5002E2BA9;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			packageReferences = (
+				F1AA00000000000000000A01 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
+				F1AA00000000000000000A02 /* XCRemoteSwiftPackageReference "sqlite-data" */,
+			);
 			productRefGroup = F1BBA8C22FA32DE5002E2BA9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -332,6 +345,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F1AA00000000000000000A01 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-composable-architecture";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.25.0;
+			};
+		};
+		F1AA00000000000000000A02 /* XCRemoteSwiftPackageReference "sqlite-data" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/sqlite-data";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F1AA00000000000000000B01 /* ComposableArchitecture */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1AA00000000000000000A01 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
+			productName = ComposableArchitecture;
+		};
+		F1AA00000000000000000B02 /* SQLiteData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1AA00000000000000000A02 /* XCRemoteSwiftPackageReference "sqlite-data" */;
+			productName = SQLiteData;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F1BBA8B92FA32DE5002E2BA9 /* Project object */;
 }
