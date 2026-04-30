@@ -48,43 +48,36 @@ struct HourglassListView: View {
 
     @ViewBuilder
     private func row(for hourglass: Hourglass) -> some View {
-        let label = HStack(spacing: 12) {
-            Image(systemName: "hourglass")
-                .font(.title3)
-                .foregroundStyle(.tint)
-                .frame(width: 28)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(hourglass.durationMinutes) 分")
-                    .font(.headline)
-                Text(hourglass.createdAt, style: .date)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+        Button {
+            store.send(.rowTapped(hourglass))
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "hourglass")
+                    .font(.title3)
+                    .foregroundStyle(.tint)
+                    .frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(hourglass.durationMinutes) 分")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(hourglass.createdAt, style: .date)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button("削除", role: .destructive) {
+                store.send(.deleteContextMenu(hourglass.id))
             }
         }
-
-        if store.editMode == .active {
-            label
-                .contextMenu {
-                    Button("削除", role: .destructive) {
-                        store.send(.deleteContextMenu(hourglass.id))
-                    }
-                }
-        } else {
-            label
-                .contentShape(.rect)
-                .onTapGesture {
-                    store.send(.rowTapped(hourglass))
-                }
-                .contextMenu {
-                    Button("削除", role: .destructive) {
-                        store.send(.deleteContextMenu(hourglass.id))
-                    }
-                }
-                .swipeActions {
-                    Button("削除", role: .destructive) {
-                        store.send(.deleteContextMenu(hourglass.id))
-                    }
-                }
+        .swipeActions {
+            Button("削除", role: .destructive) {
+                store.send(.deleteContextMenu(hourglass.id))
+            }
         }
     }
 }
