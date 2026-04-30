@@ -103,11 +103,11 @@
 			);
 			mainGroup = F1BBA8B82FA32DE5002E2BA9;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			packageReferences = (
 				F1AA00000000000000000A01 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
 				F1AA00000000000000000A02 /* XCRemoteSwiftPackageReference "sqlite-data" */,
 			);
+			preferredProjectObjectVersion = 77;
 			productRefGroup = F1BBA8C22FA32DE5002E2BA9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
