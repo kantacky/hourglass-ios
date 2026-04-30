@@ -112,10 +112,8 @@ final class HourglassRenderer: NSObject, MTKViewDelegate {
         let dt = Float(min(now - lastTime, 1.0 / 30.0))
         lastTime = now
 
-        // map device-space gravity (y-down on screen) to NDC (y-up)
-        var gravityWorld = SIMD2<Float>(currentGravity.x, -currentGravity.y)
-        // scale: gravity is ~9.81 m/s² in physical units; world is unit-square,
-        // pick a value that gives a visually pleasing fall.
+        // CMDeviceMotion gravity is y-up (same as Metal NDC), so pass through.
+        var gravityWorld = currentGravity
         gravityWorld *= 1.6
 
         var u = ShaderUniforms(
