@@ -13,7 +13,10 @@ extension MotionClient: DependencyKey {
             AsyncStream { continuation in
                 let manager = CMMotionManager()
                 guard manager.isDeviceMotionAvailable else {
-                    continuation.finish()
+                    // Simulator fallback: emit a constant downward gravity so
+                    // the particle simulation still behaves naturally.
+                    continuation.yield(SIMD3<Float>(0, -1, 0))
+                    continuation.onTermination = { _ in }
                     return
                 }
                 manager.deviceMotionUpdateInterval = 1.0 / 60.0
