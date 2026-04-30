@@ -14,10 +14,7 @@ struct HourglassDetailFeature {
         case closeButtonTapped
         case gravityChanged(SIMD3<Float>)
         case onAppear
-        case onDisappear
     }
-
-    nonisolated enum CancelID: Hashable, Sendable { case motion }
 
     @Dependency(\.dismiss) var dismiss
     @Dependency(\.motionClient) var motionClient
@@ -38,10 +35,6 @@ struct HourglassDetailFeature {
                         await send(.gravityChanged(g))
                     }
                 }
-                .cancellable(id: CancelID.motion)
-
-            case .onDisappear:
-                return .cancel(id: CancelID.motion)
             }
         }
     }

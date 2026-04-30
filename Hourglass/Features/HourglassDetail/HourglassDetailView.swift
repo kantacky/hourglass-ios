@@ -22,6 +22,5 @@ struct HourglassDetailView: View {
             .padding()
         }
         .onAppear { store.send(.onAppear) }
-        .onDisappear { store.send(.onDisappear) }
     }
 }
